@@ -85,14 +85,35 @@ Swapping two meals brings the plan inside the tolerance. This is the loop the ag
 | Snack | Black Bean salad with sesame dressing | 176 | 18 g |
 | **Total** | | **1,608** | **85 g** |
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/plan_check_dark.png">
+    <img alt="Deviation from target for client CL-1002. First plan, rejected: 2,099 kcal is 39.9% over and 112 g of protein is 34.9% over. After two swaps, accepted: 1,608 kcal is 7.2% over and 85 g is 2.4% over, both within the 10% band." src="docs/plan_check_light.png" width="830">
+  </picture>
+</p>
+
 ### Allergen screening by keyword expansion
 
-A plain search for the allergy word finds nothing in this catalog. The keyword map is what makes the screen work.
+For four of the seven allergens in this catalog, a plain search for the allergy word finds nothing. The keyword map is what makes the screen work.
 
-| Allergy | Meals that contain the word itself | Meals flagged through the keyword map |
-|---|---:|---:|
-| wheat | 0 of 600 | 58 of 600, all through "noodle" |
-| dairy | 0 of 600 | 191 of 600, through cheddar, yogurt and paneer |
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/allergen_screen_dark.png">
+    <img alt="Meals flagged per allergy across the 600 meal catalog. Found only through the keyword map: dairy 191, shellfish 67, soy 63, wheat 58. Found by the allergy word itself: egg 64, sesame 58, peanut 56. The word alone finds 178 of the 557 matches." src="docs/allergen_screen_light.png" width="830">
+  </picture>
+</p>
+
+| Allergy | Meals with the allergy word | Meals flagged by the keyword map | Matched through |
+|---|---:|---:|---|
+| Dairy | 0 | 191 | cheddar, yogurt, paneer |
+| Shellfish | 0 | 67 | shrimp |
+| Egg | 64 | 64 | egg |
+| Soy | 0 | 63 | tofu |
+| Sesame | 58 | 58 | sesame |
+| Wheat | 0 | 58 | noodle |
+| Peanut | 56 | 56 | peanut |
+
+Tree nuts are in the keyword map as well, but no meal in this catalog contains one.
 
 ```python
 >>> tools.find_allergen_violations(["recMEA00349"], ["wheat"])
